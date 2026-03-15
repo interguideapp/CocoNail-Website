@@ -71,13 +71,13 @@ function LocationCard({ loc, index }: { loc: typeof locations[0]; index: number 
           href={loc.mapsUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex-1 bg-rosegold hover:bg-rosegold-dark text-white text-sm font-semibold text-center py-2.5 rounded-xl transition-all duration-200 hover:shadow-rose"
+          className="flex-1 bg-rosegold hover:bg-rosegold-dark active:scale-95 text-white text-sm font-semibold text-center py-3 rounded-xl transition-all duration-200 hover:shadow-rose"
         >
           {t("locations_directions")}
         </a>
         <a
           href={`tel:${loc.phone.replace(/\s/g, "")}`}
-          className="flex-1 bg-white hover:bg-cream-100 text-rosegold border border-rosegold/30 text-sm font-semibold text-center py-2.5 rounded-xl transition-all duration-200 hover:border-rosegold"
+          className="flex-1 bg-white hover:bg-cream-100 active:scale-95 text-rosegold border border-rosegold/30 text-sm font-semibold text-center py-3 rounded-xl transition-all duration-200 hover:border-rosegold"
         >
           {t("locations_call")}
         </a>

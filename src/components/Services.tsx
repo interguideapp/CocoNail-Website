@@ -52,7 +52,7 @@ function ServiceCard({ service, index }: { service: typeof services[0]; index: n
           transform: `perspective(800px) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
           transition: hovered ? "transform 0.1s ease-out" : "transform 0.4s ease-out",
         }}
-        className={`glass-card rounded-2xl p-6 cursor-default transition-all duration-300 ${
+        className={`card-shine glass-card rounded-2xl p-6 cursor-default transition-all duration-300 ${
           hovered
             ? "shadow-rose-lg border-rosegold/40 -translate-y-1"
             : "shadow-glass border-blush/20"

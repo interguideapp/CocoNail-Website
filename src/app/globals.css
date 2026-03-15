@@ -73,11 +73,68 @@ html.lenis {
   -webkit-text-fill-color: transparent;
   background-clip: text;
   animation: shimmer 4s linear infinite;
+  /* Cream halo + golden glow ensures text pops against any background */
+  filter: drop-shadow(0 2px 20px rgba(253, 246, 240, 0.98))
+          drop-shadow(0 0 35px rgba(253, 246, 240, 0.90))
+          drop-shadow(0 0 10px rgba(212, 175, 55, 0.50));
+}
+
+/* ─── Float animation (used by review cards) ─── */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-8px); }
+}
+
+/* ─── Morphing blob for 3D decorative elements ─── */
+@keyframes morph {
+  0%, 100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+  25%  { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+  50%  { border-radius: 50% 60% 30% 60% / 30% 60% 70% 40%; }
+  75%  { border-radius: 60% 40% 60% 30% / 70% 30% 50% 60%; }
+}
+.morph-blob {
+  animation: morph var(--morph-duration, 10s) ease-in-out infinite;
+}
+
+/* ─── Floating decorative elements ─── */
+@keyframes float-decoration {
+  0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0.65; }
+  33%  { transform: translateY(-16px) rotate(5deg); opacity: 0.9; }
+  66%  { transform: translateY(-7px) rotate(-4deg); opacity: 0.75; }
+}
+.float-emoji {
+  animation: float-decoration var(--duration, 4s) ease-in-out var(--delay, 0s) infinite;
+}
+
+/* ─── Card gloss shine sweep ─── */
+@keyframes shine-sweep {
+  0%        { transform: skewX(-20deg) translateX(-200%); }
+  60%, 100% { transform: skewX(-20deg) translateX(400%); }
+}
+.card-shine {
+  position: relative;
+  overflow: hidden;
+}
+.card-shine::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 100%
+  );
+  animation: shine-sweep 5s ease-in-out infinite;
+  pointer-events: none;
+  border-radius: inherit;
 }
 
 /* ─── Glass card ─── */
 .glass-card {
-  background: rgba(255, 255, 255, 0.65);
+  background: rgba(255, 255, 255, 0.70);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid rgba(200, 149, 108, 0.2);
@@ -143,4 +200,13 @@ input:focus, select:focus, textarea:focus {
 }
 .btn-pulse {
   animation: pulse-rose 2.5s ease-in-out infinite;
+}
+
+/* ─── Mobile touch improvements ─── */
+@media (max-width: 640px) {
+  .glass-card {
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
 }

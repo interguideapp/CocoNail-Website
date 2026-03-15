@@ -41,8 +41,8 @@ export default function Navbar() {
       <nav
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
           scrolled
-            ? "bg-white/90 backdrop-blur-xl shadow-rose border-b border-blush/30"
-            : "bg-transparent"
+            ? "bg-white/92 backdrop-blur-xl shadow-rose border-b border-blush/30"
+            : "bg-gradient-to-b from-cream/60 to-transparent backdrop-blur-[2px]"
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
